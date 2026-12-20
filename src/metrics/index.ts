@@ -18,7 +18,7 @@ export function recallAtK(
 ): number {
   const rel = relevant instanceof Set ? relevant : new Set(relevant);
   if (rel.size === 0) return 1;
-  const top = returned.slice(0, k);
+  const top = new Set(returned.slice(0, k));
   let hit = 0;
   for (const id of top) if (rel.has(id)) hit++;
   return hit / rel.size;

@@ -33,6 +33,14 @@ describe('recallAtK', () => {
   it('returns 0 when nothing relevant is returned', () => {
     expect(recallAtK(['x', 'y'], ['a', 'b'], 5)).toBe(0);
   });
+
+  it('counts duplicate relevant IDs in the top K only once', () => {
+    expect(recallAtK(['a', 'a'], ['a'], 2)).toBe(1);
+  });
+
+  it('applies the K cutoff before counting unique hits', () => {
+    expect(recallAtK(['a', 'a', 'b'], ['a', 'b'], 2)).toBeCloseTo(0.5);
+  });
 });
 
 describe('precisionAtK', () => {
